@@ -5,32 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Opening Gmail…</title>
+<title>Open Gmail</title>
 <style>
   body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fff; color: #1a1a1a; }
-  @media (prefers-color-scheme: dark) { body { background: #15171a; color: #eceef1; } a { color: #7aa7ff; } }
-  main { text-align: center; padding: 24px; }
-  a { display: block; margin: 16px 0; color: #1a5fd6; }
+  main { text-align: center; padding: 24px; width: 100%; max-width: 360px; }
+  .go { display: block; padding: 18px; border-radius: 14px; background: #1a5fd6; color: #fff; font-weight: 600; font-size: 20px; text-decoration: none; }
+  .web { display: block; margin-top: 24px; color: #1a5fd6; }
+  @media (prefers-color-scheme: dark) { body { background: #15171a; color: #eceef1; } .go { background: #7aa7ff; color: #0b1a33; } .web { color: #7aa7ff; } }
 </style>
 </head>
 <body>
 <main>
-  <p>Opening the Gmail app…</p>
-  <a id="app" href="googlegmail://">Open Gmail app</a>
-  <a id="web" href="https://mail.google.com/mail/u/0/#inbox">Open on the web instead</a>
+  <a class="go" href="googlegmail://">Open in Gmail</a>
+  <a class="web" href="https://mail.google.com/mail/u/0/#inbox">Open on the web instead</a>
 </main>
 <script>
-  // Redirect for the Gmail Inbox widget. The thread id rides in the #fragment, which is never sent to the server.
-  // Experimental: googlegmail:///cv=<threadId>/accountId=<n> is an undocumented Gmail app link.
-  var id = location.hash.slice(1);
-  if (/^[0-9a-f]{8,24}$/i.test(id)) {
-    var app = "googlegmail:///cv=" + id + "/accountId=0";
-    document.getElementById("app").href = app;
-    document.getElementById("web").href = "https://mail.google.com/mail/u/0/#inbox/" + id;
-    location.replace(app);
-  } else {
-    location.replace("googlegmail://");
-  }
+  // Redirect for the Gmail Inbox widget: opens the Gmail app. Safari may block this automatic jump; the button is the fallback.
+  location.replace("googlegmail://");
 </script>
 </body>
 </html>

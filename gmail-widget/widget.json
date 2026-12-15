@@ -1,5 +1,5 @@
 {
- "skill": "933f79a6.935f1d8d",
+ "skill": "933f79a6.439b9c5a",
  "harness": "1.1",
  "name": "Gmail Inbox",
  "prompt": "An iPhone Home Screen widget that shows my current Gmail inbox (Gmail connector). Tapping an email should open it in the Gmail app, not the Gmail website.",

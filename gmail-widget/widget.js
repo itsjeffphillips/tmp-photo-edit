@@ -24,8 +24,8 @@ const midnights = (now, n = 3) => Array.from({ length: n }, (_, i) => { const d 
 
 const EVERY = 15, LATE = (EVERY - 1) * 60000, MAX = 30;
 const str = v => (typeof v === "string" ? v : "");
-// Rows open the thread in the Gmail app through a redirect page; the thread id rides in the #fragment.
-const APP = "https://itsjeffphillips.github.io/tmp-photo-edit/gmail/#";
+// Rows open the Gmail app (its inbox) through a redirect page: the app takes no link to one thread.
+const APP = "https://itsjeffphillips.github.io/tmp-photo-edit/gmail/";
 
 // The newest message of each thread: who, what, when, unread. Gmail answers {} for an empty inbox.
 const threadsOf = r => {
@@ -40,7 +40,7 @@ const threadsOf = r => {
     return { id: String(x.id), from: str(hit && hit.displayName) || email || "Unknown sender",
       subject: str(m.subject) || "(no subject)", at: Date.parse(str(m.date)) || 0,
       unread: labels.includes("UNREAD"), n: typeof x.messageCount === "number" ? x.messageCount : 1,
-      url: /^[0-9a-f]{8,24}$/i.test(String(x.id)) ? APP + String(x.id) : "https://mail.google.com/mail/u/0/#inbox" };
+      url: APP };
   });
 };
 
