@@ -1,8 +1,8 @@
 {
- "skill": "933f79a6.f63b75d6",
+ "skill": "933f79a6.935f1d8d",
  "harness": "1.1",
  "name": "Gmail Inbox",
- "prompt": "An iPhone Home Screen widget that shows my current Gmail inbox (Gmail connector).",
+ "prompt": "An iPhone Home Screen widget that shows my current Gmail inbox (Gmail connector). Tapping an email should open it in the Gmail app, not the Gmail website.",
  "look": {
   "level": 2,
   "style": "Plain inbox",
@@ -13,7 +13,8 @@
   "type": "default, title 17, rows 13 over 13, 15 over 15 in large"
  },
  "hosts": [
-  "mail.google.com"
+  "mail.google.com",
+  "itsjeffphillips.github.io"
  ],
  "location": false,
  "settings": [],
