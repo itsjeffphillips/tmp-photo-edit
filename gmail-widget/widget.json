@@ -1,0 +1,43 @@
+{
+ "skill": "933f79a6.f63b75d6",
+ "harness": "1.1",
+ "name": "Gmail Inbox",
+ "prompt": "An iPhone Home Screen widget that shows my current Gmail inbox (Gmail connector).",
+ "look": {
+  "level": 2,
+  "style": "Plain inbox",
+  "idea": "What sits in my inbox, newest first",
+  "hero": "Inbox header with unread count over thread rows",
+  "archetype": "color-coded list",
+  "palette": "white card, near-black ink, one blue for unread dots and count; dark twin #15171A",
+  "type": "default, title 17, rows 13 over 13, 15 over 15 in large"
+ },
+ "hosts": [
+  "mail.google.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Gmail",
+  "tools": [
+   "search_threads",
+   "list_labels"
+  ],
+  "reads": [
+   "list_labels",
+   "search_threads"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 15
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Private inbox sample and renders built from it: keep out of git
+replies.json
+kept/
+preview.json
+index.html
+*.svg
+.rounds.json
+start.js
